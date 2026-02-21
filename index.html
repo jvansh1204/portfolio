@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vansh Jain | Quantitative Researcher</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:ital,wght@0,300;0,400;0,700;1,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'bg': '#01080f',
+          'bg2': '#030f1a',
+          'surf': '#061525',
+          'surf2': '#0a1e30',
+          'cyan': '#00c8ff',
+          'neon-green': '#00ff9d',
+          'neon-red': '#ff3366',
+          'neon-gold': '#ffc940',
+          'text': '#ddeeff',
+          'muted': '#4a7090',
+          'muted2': '#2a4560',
+        },
+        fontFamily: {
+          'bebas': ['Bebas Neue', 'cursive'],
+          'jet': ['JetBrains Mono', 'monospace'],
+          'outfit': ['Outfit', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<!-- Custom Styles -->
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-bg text-text font-outfit overflow-x-hidden cursor-none">
+  
+<!-- Custom Cursor -->
+<div id="cursor-dot" class="cursor-dot"></div>
+<div id="cursor-ring" class="cursor-ring"></div>
+
+<!-- Grid Background -->
+<div class="grid-bg"></div>
+
+<!-- Particles Canvas -->
+<canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+<!-- Navigation -->
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-[500] flex items-center justify-between px-8 md:px-16 py-5 transition-all duration-400">
+  <a href="#hero" class="nav-logo">VJ</a>
+  <ul class="hidden md:flex gap-9 list-none">
+    <li><a href="#education" class="nav-link">Education</a></li>
+    <li><a href="#projects" class="nav-link">Projects</a></li>
+    <li><a href="#backtesting" class="nav-link">Backtest</a></li>
+    <li><a href="#alpha" class="nav-link">Alpha</a></li>
+    <li><a href="#skills" class="nav-link">Skills</a></li>
+    <li><a href="#research" class="nav-link">Research</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="min-h-screen flex flex-col md:flex-row items-center px-6 md:px-16 relative z-[1] overflow-hidden gap-10 md:gap-16">
+  <div class="hero-bg-text">QUANT</div>
+  
+  <div class="flex-1 max-w-3xl pt-24 md:pt-20">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Quantitative Researcher · Mumbai, India</span>
+    </div>
+    
+    <h1 class="hero-name">
+      <span class="hero-name-l1">VANSH</span>
+      <span class="hero-name-l2">JAIN</span>
+    </h1>
+    
+    <div class="hero-roles">
+      <span class="role-item">Quant Research</span>
+      <span class="role-sep">|</span>
+      <span class="role-item">Machine Learning</span>
+      <span class="role-sep">|</span>
+      <span class="role-item">Financial Markets</span>
+    </div>
+    
+    <p class="text-base text-text/50 leading-7 max-w-lg mb-11 opacity-0 animate-reveal-4 font-light">
+      Aspiring Quantitative Researcher with a strong foundation in AI, time series analysis, and financial modeling. Building data-driven trading strategies and preparing for CFA Level 1.
+    </p>
+    
+    <div class="flex flex-wrap gap-8 mb-11 opacity-0 animate-reveal-5">
+      <div class="stat-item">
+        <div class="stat-number">1.95</div>
+        <div class="stat-label">Sharpe Ratio</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">17%</div>
+        <div class="stat-label">Max Drawdown</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">9.1</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Strategies</div>
+      </div>
+    </div>
+    
+    <div class="flex flex-wrap gap-3 opacity-0 animate-reveal-6">
+      <a href="#projects" class="btn-glow">View Projects</a>
+      <a href="#backtesting" class="btn-ghost">Backtest Results</a>
+      <a href="https://github.com" target="_blank" class="btn-ghost">GitHub</a>
+      <a href="https://www.linkedin.com/in/vansh-n-jain-b9a12028a/" target="_blank" class="btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+  
+  <div class="hidden lg:flex flex-1 justify-end items-center pt-20">
+    <div class="w-[460px] h-[300px] opacity-0 animate-reveal-7">
+      <div class="chart-card">
+        <div class="flex justify-between items-start mb-5">
+          <div>
+            <div class="chart-symbol">NIFTY 50</div>
+            <div class="chart-price">NSE · LIVE SIMULATION</div>
+          </div>
+          <div class="chart-change" id="chart-change">+1.42%</div>
+        </div>
+        <svg id="live-chart-svg" viewBox="0 0 440 150" class="w-full h-[150px]" fill="none">
+          <defs>
+            <linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00c8ff" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <path id="chart-area" fill="url(#area-gradient)"/>
+          <path id="chart-line" stroke="#00c8ff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle id="chart-dot" r="3.5" fill="#00c8ff" filter="url(#glow)"/>
+        </svg>
+        <div class="flex gap-4 mt-4 flex-wrap text-xs font-jet text-muted">
+          <div>RSI <span class="text-cyan ml-1" id="rsi-value">58.2</span></div>
+          <div>MACD <span class="text-cyan ml-1" id="macd-value">+12.4</span></div>
+          <div>Vol <span class="text-cyan ml-1">2.1M</span></div>
+          <div>SMA20 <span class="text-cyan ml-1">22,641</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-wrapper">
+  <div class="ticker-inner" id="ticker-element"></div>
+</div>
+
+<!-- Education Section -->
+<section id="education" class="relative z-[1] bg-bg2">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">00 · Education</span>
+      <h2 class="section-title">Academic Journey</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="edu-card reveal delay-1">
+        <div class="edu-rank">4th in School</div>
+        <div class="edu-degree">Secondary School (SSC)</div>
+        <div class="edu-school">Don Bosco High School, Matunga</div>
+        <div class="edu-details">Mumbai · 2021</div>
+        <div class="edu-score">
+          <span class="edu-score-num">93.8</span>
+          <span class="edu-score-label">%</span>
+        </div>
+      </div>
+      
+      <div class="edu-card reveal delay-2">
+        <div class="edu-rank">6th in College</div>
+        <div class="edu-degree">Higher Secondary (HSC)</div>
+        <div class="edu-school">Pace Junior Science College</div>
+        <div class="edu-details">Mumbai · 2023</div>
+        <div class="edu-score">
+          <span class="edu-score-num">93.17</span>
+          <span class="edu-score-label">%</span>
+        </div>
+      </div>
+      
+      <div class="edu-card reveal delay-3">
+        <div class="edu-rank">CGPA 9.1</div>
+        <div class="edu-degree">B.E. in Information Technology</div>
+        <div class="edu-school">DJ Sanghvi College of Engineering</div>
+        <div class="edu-details">Mumbai · Expected 2027</div>
+        <div class="edu-score">
+          <span class="edu-score-num">9.1</span>
+          <span class="edu-score-label">CGPA</span>
+        </div>
+      </div>
+      
+      <div class="edu-card reveal delay-4">
+        <div class="edu-rank">IIT Program</div>
+        <div class="edu-degree">B.Sc. in AI & Data Science</div>
+        <div class="edu-school">IIT Guwahati (Online Program)</div>
+        <div class="edu-details">Guwahati, Assam · Expected 2027</div>
+        <div class="edu-score">
+          <span class="edu-score-num">Ongoing</span>
+          <span class="edu-score-label">Expected 2027</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="relative z-[1]">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">01 · Projects</span>
+      <h2 class="section-title">Quantitative Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="project-card reveal delay-1">
+        <div class="project-badge badge-live">
+          <span class="badge-dot"></span>Live Strategy
+        </div>
+        <div class="project-title">Momentum Trading System</div>
+        <div class="project-desc">Cross-sectional momentum strategy for NSE equities. 12-1 month lookback with monthly rebalancing and volatility-scaled position sizing across top-200 stocks.</div>
+        <div class="project-metrics">
+          <div><span class="metric-value metric-pos">1.95</span><span class="metric-key">Sharpe</span></div>
+          <div><span class="metric-value metric-neg">−17%</span><span class="metric-key">Max DD</span></div>
+          <div><span class="metric-value metric-pos">+38%</span><span class="metric-key">CAGR</span></div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Backtrader</span>
+          <span class="tag">NSE API</span>
+          <span class="tag">Pandas</span>
+        </div>
+        <a href="#" class="project-link">View on GitHub</a>
+      </div>
+      
+      <div class="project-card reveal delay-2">
+        <div class="project-badge badge-live">
+          <span class="badge-dot"></span>Data Infrastructure
+        </div>
+        <div class="project-title">Live Market Data Tracker</div>
+        <div class="project-desc">Real-time stock monitoring with WebSocket API integration, trade signal generation engine, and live performance dashboard for 50+ symbols with sub-50ms latency.</div>
+        <div class="project-metrics">
+          <div><span class="metric-value metric-info">&lt;50ms</span><span class="metric-key">Latency</span></div>
+          <div><span class="metric-value metric-info">50+</span><span class="metric-key">Symbols</span></div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">NSE/BSE API</span>
+          <span class="tag">WebSocket</span>
+          <span class="tag">Python</span>
+        </div>
+        <a href="#" class="project-link">View on GitHub</a>
+      </div>
+      
+      <div class="project-card reveal delay-3">
+        <div class="project-badge badge-research">
+          <span class="badge-dot"></span>Microstructure
+        </div>
+        <div class="project-title">Limit Order Book Simulator</div>
+        <div class="project-desc">Full L2 order book simulation with bid-ask spread modeling, market impact analysis, and TWAP/VWAP execution algorithm implementation.</div>
+        <div class="project-metrics">
+          <div><span class="metric-value metric-info">L2</span><span class="metric-key">Depth</span></div>
+          <div><span class="metric-value metric-info">TWAP</span><span class="metric-key">Execution</span></div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Bid-Ask Model</span>
+        </div>
+        <a href="#" class="project-link">View on GitHub</a>
+      </div>
+      
+      <div class="project-card reveal delay-4">
+        <div class="project-badge badge-dev">
+          <span class="badge-dot"></span>AI / Healthcare
+        </div>
+        <div class="project-title">Transparency AI — Medical Imaging</div>
+        <div class="project-desc">AI-powered diagnostic system analyzing ECG, X-ray, and CT scans with real-time image recognition using TensorFlow and OpenCV via SDLC methodology.</div>
+        <div class="project-tags">
+          <span class="tag">TensorFlow</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Python</span>
+          <span class="tag">SDLC</span>
+        </div>
+        <a href="#" class="project-link">View on GitHub</a>
+      </div>
+      
+      <div class="project-card reveal delay-5">
+        <div class="project-badge badge-live">
+          <span class="badge-dot"></span>NLP / Automation
+        </div>
+        <div class="project-title">AI-Powered Resume Screener</div>
+        <div class="project-desc">ML model using NLP and TF-IDF to extract resume information, match with job requirements, and rank candidates — improving recruiter efficiency by 60%+.</div>
+        <div class="project-metrics">
+          <div><span class="metric-value metric-pos">+60%</span><span class="metric-key">Efficiency</span></div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">NLP</span>
+          <span class="tag">TF-IDF</span>
+          <span class="tag">Scikit-learn</span>
+        </div>
+        <a href="#" class="project-link">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Backtesting Section -->
+<section id="backtesting" class="relative z-[1] bg-bg2">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">02 · Backtesting</span>
+      <h2 class="section-title">Backtest Results</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="backtest-featured reveal">
+      <div class="bg-bg border border-cyan/10 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] overflow-hidden mb-8">
+        <div class="p-10 border-r border-cyan/10">
+          <div class="font-jet text-[0.58rem] text-cyan uppercase tracking-wider mb-4 opacity-70">⬡ Featured Strategy</div>
+          <div class="font-outfit font-bold text-xl mb-3 leading-tight">Momentum — NSE Equities<br/>Long / Short Portfolio</div>
+          <p class="text-sm text-text/50 leading-7 mb-6 font-light">12-month lookback momentum with monthly rebalancing. Long top quintile, short bottom quintile across NSE top-200. Volatility-scaled positions with full transaction cost modeling.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag">Cross-Sectional</span>
+            <span class="tag">Long/Short</span>
+            <span class="tag">Monthly Rebal</span>
+            <span class="tag">Vol-Scaled</span>
+          </div>
+        </div>
+        <div class="p-10">
+          <div class="h-52 relative mb-5">
+            <svg viewBox="0 0 440 200" fill="none" class="w-full h-full">
+              <defs>
+                <linearGradient id="backtest-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00ff9d" stop-opacity=".18"/>
+                  <stop offset="100%" stop-color="#00ff9d" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="50" x2="440" y2="50" stroke="rgba(0,200,255,.06)" stroke-width="1"/>
+              <line x1="0" y1="100" x2="440" y2="100" stroke="rgba(0,200,255,.06)" stroke-width="1"/>
+              <line x1="0" y1="150" x2="440" y2="150" stroke="rgba(0,200,255,.06)" stroke-width="1"/>
+              <path d="M0,185 C30,180 60,172 90,158 C120,144 140,132 170,114 C200,96 220,82 250,68 C280,54 310,42 340,32 C370,22 400,16 440,10 L440,200 L0,200 Z" fill="url(#backtest-gradient)"/>
+              <path class="chart-path" d="M0,185 C30,180 60,172 90,158 C120,144 140,132 170,114 C200,96 220,82 250,68 C280,54 310,42 340,32 C370,22 400,16 440,10" stroke="#00ff9d" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M0,185 C80,178 160,165 240,148 C320,131 380,118 440,108" stroke="rgba(255,255,255,.13)" stroke-width="1" fill="none" stroke-dasharray="5 8"/>
+              <text x="6" y="196" fill="rgba(74,112,144,.7)" font-size="9" font-family="monospace">2022</text>
+              <text x="210" y="196" fill="rgba(74,112,144,.7)" font-size="9" font-family="monospace">2023</text>
+              <text x="408" y="196" fill="rgba(74,112,144,.7)" font-size="9" font-family="monospace">2024</text>
+              <text x="396" y="12" fill="#00ff9d" font-size="9" font-family="monospace">+38%</text>
+              <text x="390" y="106" fill="rgba(255,255,255,.25)" font-size="9" font-family="monospace">Nifty</text>
+            </svg>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-surf2 border border-cyan/10 p-4 transition-colors hover:border-cyan/35">
+              <span class="metric-value text-neon-green block mb-1">1.95</span>
+              <span class="metric-key">Sharpe Ratio</span>
+            </div>
+            <div class="bg-surf2 border border-cyan/10 p-4 transition-colors hover:border-cyan/35">
+              <span class="metric-value text-neon-red block mb-1">−17%</span>
+              <span class="metric-key">Max Drawdown</span>
+            </div>
+            <div class="bg-surf2 border border-cyan/10 p-4 transition-colors hover:border-cyan/35">
+              <span class="metric-value text-neon-green block mb-1">+38%</span>
+              <span class="metric-key">Annual Return</span>
+            </div>
+            <div class="bg-surf2 border border-cyan/10 p-4 transition-colors hover:border-cyan/35">
+              <span class="metric-value text-neon-gold block mb-1">0.61</span>
+              <span class="metric-key">Win Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-bg border border-cyan/10 p-7 transition-all duration-300 hover:border-cyan/35 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,200,255,0.07)] reveal delay-1">
+        <div class="project-badge badge-live mb-3">
+          <span class="badge-dot"></span>Active
+        </div>
+        <div class="font-outfit font-bold text-base mb-2">Mean Reversion — Pairs Trading</div>
+        <p class="text-sm text-text/50 leading-7 mb-4 font-light">Cointegration-based pairs on HDFC/ICICI. Kalman filter for dynamic hedge ratio estimation.</p>
+        <div class="flex gap-5">
+          <div><span class="metric-value metric-pos text-sm">1.42</span><span class="metric-key">Sharpe</span></div>
+          <div><span class="metric-value metric-neg text-sm">−12%</span><span class="metric-key">Drawdown</span></div>
+          <div><span class="metric-value metric-pos text-sm">0.68</span><span class="metric-key">Win Rate</span></div>
+        </div>
+      </div>
+      
+      <div class="bg-bg border border-cyan/10 p-7 transition-all duration-300 hover:border-cyan/35 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,200,255,0.07)] reveal delay-2">
+        <div class="project-badge badge-research mb-3">
+          <span class="badge-dot"></span>Research
+        </div>
+        <div class="font-outfit font-bold text-base mb-2">LSTM Price Direction Forecast</div>
+        <p class="text-sm text-text/50 leading-7 mb-4 font-light">Deep learning model for short-term directional forecasting with confidence thresholding. Walk-forward validated.</p>
+        <div class="flex gap-5">
+          <div><span class="metric-value text-neon-gold text-sm">62%</span><span class="metric-key">Accuracy</span></div>
+          <div><span class="metric-value text-neon-gold text-sm">1.12</span><span class="metric-key">OOS Sharpe</span></div>
+        </div>
+      </div>
+      
+      <div class="bg-bg border border-cyan/10 p-7 transition-all duration-300 hover:border-cyan/35 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,200,255,0.07)] reveal delay-3">
+        <div class="project-badge badge-dev mb-3">
+          <span class="badge-dot"></span>In Development
+        </div>
+        <div class="font-outfit font-bold text-base mb-2">ARIMA-GARCH Vol Strategy</div>
+        <p class="text-sm text-text/50 leading-7 mb-4 font-light">Volatility forecasting to time index option straddles when forecast vol significantly diverges from realized.</p>
+        <div class="flex gap-5">
+          <div><span class="metric-value text-cyan text-sm">WIP</span><span class="metric-key">Status</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Alpha Strategies Section -->
+<section id="alpha" class="relative z-[1]">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">03 · Alpha</span>
+      <h2 class="section-title">Alpha Strategies</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="alpha-card reveal delay-1">
+        <div class="alpha-number">01</div>
+        <div class="alpha-category">Trend Following</div>
+        <div class="alpha-name">Cross-Sectional Momentum</div>
+        <div class="alpha-desc">Rank NSE stocks by 12-1 month return, long top quintile and short bottom quintile. Monthly rebalancing with volatility-scaled positions and transaction cost modeling.</div>
+        <div class="alpha-perf">
+          <div><span class="metric-value metric-pos">+38%</span><span class="metric-key">CAGR</span></div>
+          <div><span class="metric-value metric-pos">1.95</span><span class="metric-key">Sharpe</span></div>
+          <div><span class="metric-value metric-neg">−17%</span><span class="metric-key">Max DD</span></div>
+        </div>
+      </div>
+      
+      <div class="alpha-card reveal delay-2">
+        <div class="alpha-number">02</div>
+        <div class="alpha-category">Statistical Arbitrage</div>
+        <div class="alpha-name">Pairs Trading — Cointegration</div>
+        <div class="alpha-desc">Identify cointegrated pairs via Engle-Granger. Dynamic hedge ratio via Kalman filter. Enter at ±2σ, exit at mean reversion to ±0.5σ. Sector-neutral construction.</div>
+        <div class="alpha-perf">
+          <div><span class="metric-value metric-pos">+22%</span><span class="metric-key">CAGR</span></div>
+          <div><span class="metric-value metric-pos">1.42</span><span class="metric-key">Sharpe</span></div>
+          <div><span class="metric-value text-neon-gold">0.68</span><span class="metric-key">Win Rate</span></div>
+        </div>
+      </div>
+      
+      <div class="alpha-card reveal delay-3">
+        <div class="alpha-number">03</div>
+        <div class="alpha-category">Machine Learning</div>
+        <div class="alpha-name">LSTM Directional Forecast</div>
+        <div class="alpha-desc">Sequence-to-one LSTM on OHLCV + technical features for next-day direction prediction. Confidence thresholding filters low-probability signals. Walk-forward validated.</div>
+        <div class="alpha-perf">
+          <div><span class="metric-value text-neon-gold">62%</span><span class="metric-key">Accuracy</span></div>
+          <div><span class="metric-value text-neon-gold">1.12</span><span class="metric-key">OOS Sharpe</span></div>
+        </div>
+      </div>
+      
+      <div class="alpha-card reveal delay-4">
+        <div class="alpha-number">04</div>
+        <div class="alpha-category">Volatility</div>
+        <div class="alpha-name">ARIMA-GARCH Vol Timing</div>
+        <div class="alpha-desc">Forecast implied vol via ARIMA-GARCH. Trade index option straddles when 10-day forward vol forecast significantly exceeds current realized vol regime.</div>
+        <div class="alpha-perf">
+          <div><span class="metric-value text-cyan">IN DEV</span><span class="metric-key">Status</span></div>
+        </div>
+      </div>
+      
+      <div class="alpha-card reveal delay-5">
+        <div class="alpha-number">05</div>
+        <div class="alpha-category">Market Microstructure</div>
+        <div class="alpha-name">Order Book Imbalance Signal</div>
+        <div class="alpha-desc">Use bid-ask imbalance from L2 order book data to predict short-term price movement at intraday frequency. Combined with volume profile for entry confirmation.</div>
+        <div class="alpha-perf">
+          <div><span class="metric-value text-cyan">RESEARCH</span><span class="metric-key">Phase</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="relative z-[1] bg-bg2">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">04 · Skills</span>
+      <h2 class="section-title">Technical Stack</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-16 items-start">
+      <div class="flex flex-col gap-8">
+        <div class="reveal">
+          <div class="skill-group-title">Quant & Finance</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">ARIMA</span>
+            <span class="pill">SARIMA</span>
+            <span class="pill">LSTM</span>
+            <span class="pill">Kalman Filter</span>
+            <span class="pill">Portfolio Optimization</span>
+            <span class="pill">Options Pricing</span>
+            <span class="pill">Microstructure</span>
+          </div>
+        </div>
+        
+        <div class="reveal delay-1">
+          <div class="skill-group-title">Data & ML</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">Python</span>
+            <span class="pill">TensorFlow</span>
+            <span class="pill">Pandas</span>
+            <span class="pill">NumPy</span>
+            <span class="pill">Scikit-learn</span>
+            <span class="pill">Statsmodels</span>
+            <span class="pill">TA-Lib</span>
+          </div>
+        </div>
+        
+        <div class="reveal delay-2">
+          <div class="skill-group-title">Backtesting</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">Backtrader</span>
+            <span class="pill">QuantConnect</span>
+            <span class="pill">Jupyter</span>
+            <span class="pill">NSE/BSE API</span>
+            <span class="pill">Bloomberg</span>
+            <span class="pill">LaTeX</span>
+          </div>
+        </div>
+        
+        <div class="reveal delay-3">
+          <div class="skill-group-title">Programming</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="pill">Python</span>
+            <span class="pill">C</span>
+            <span class="pill">Java</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Excel</span>
+            <span class="pill">Power BI</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex flex-col gap-5 reveal delay-1">
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Python / Quant Libraries</span>
+            <span class="skill-bar-percent">95%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="95"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Machine Learning / Deep Learning</span>
+            <span class="skill-bar-percent">85%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="85"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Time Series Analysis</span>
+            <span class="skill-bar-percent">90%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="90"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Portfolio Optimization</span>
+            <span class="skill-bar-percent">80%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="80"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Financial Modeling & Valuation</span>
+            <span class="skill-bar-percent">75%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="75"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Market Microstructure</span>
+            <span class="skill-bar-percent">70%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="70"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Derivatives & Options</span>
+            <span class="skill-bar-percent">65%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="65"></div>
+          </div>
+        </div>
+        
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">SQL / Data Engineering</span>
+            <span class="skill-bar-percent">72%</span>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="72"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="relative z-[1]">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">05 · Experience</span>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item reveal delay-1">
+        <div class="timeline-date">Mar – May 2025</div>
+        <div class="timeline-role">AI Intern</div>
+        <div class="timeline-company">JMR & Associates (CA Firm)</div>
+        <div class="timeline-desc">Assisted in reconciliation of Input Tax Credit (ITC) records using Python. Automated data matching between purchase invoices and GSTR-2A reports, significantly increasing accuracy and reducing manual effort.</div>
+      </div>
+      
+      <div class="timeline-item reveal delay-2">
+        <div class="timeline-date">Jun – Aug 2024</div>
+        <div class="timeline-role">2D/3D Animator</div>
+        <div class="timeline-company">StepApp</div>
+        <div class="timeline-desc">Created 2D/3D animated assets for educational apps using Blender and Adobe Illustrator. Delivered production-ready assets for an EdTech platform content pipeline.</div>
+      </div>
+      
+      <div class="timeline-item reveal delay-3">
+        <div class="timeline-date">Aug 2024 – May 2025</div>
+        <div class="timeline-role">Creatives Member</div>
+        <div class="timeline-company">InIT · DJSCE</div>
+        <div class="timeline-desc">Design and creative direction for college tech initiatives, events, and digital media.</div>
+      </div>
+      
+      <div class="timeline-item reveal delay-4">
+        <div class="timeline-date">Aug 2024 – May 2025</div>
+        <div class="timeline-role">Marketing Member</div>
+        <div class="timeline-company">TEDxDJSCE</div>
+        <div class="timeline-desc">Marketing and outreach for TEDx events at DJ Sanghvi College of Engineering.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Section -->
+<section id="research" class="relative z-[1] bg-bg2">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">06 · Research</span>
+      <h2 class="section-title">Research Notes</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="research-card reveal delay-1">
+        <div class="research-date">Feb 2025</div>
+        <div class="research-title">Momentum Crashes: When Does the Factor Fail?</div>
+        <div class="research-body">Analysis of conditions under which momentum strategies suffer sharp reversals — typically in bear market recoveries and high-vol regimes. Includes drawdown decomposition.</div>
+        <div class="research-tags">
+          <span class="research-tag">Momentum</span>
+          <span class="research-tag">Factor Investing</span>
+          <span class="research-tag">Risk Analysis</span>
+        </div>
+      </div>
+      
+      <div class="research-card reveal delay-2">
+        <div class="research-date">Jan 2025</div>
+        <div class="research-title">Kalman Filter Applications in Pairs Trading</div>
+        <div class="research-body">Using Kalman filter to dynamically estimate hedge ratio, improving upon static OLS-based approaches. Backtested on NSE banking sector pairs.</div>
+        <div class="research-tags">
+          <span class="research-tag">Kalman Filter</span>
+          <span class="research-tag">Stat Arb</span>
+          <span class="research-tag">Python</span>
+        </div>
+      </div>
+      
+      <div class="research-card reveal delay-3">
+        <div class="research-date">Dec 2024</div>
+        <div class="research-title">Portfolio Optimization Beyond Markowitz</div>
+        <div class="research-body">Review of modern portfolio construction: Black-Litterman, Risk Parity, and Hierarchical Risk Parity compared on Indian equity data across bull and bear regimes.</div>
+        <div class="research-tags">
+          <span class="research-tag">Portfolio Theory</span>
+          <span class="research-tag">HRP</span>
+          <span class="research-tag">Risk Parity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="relative z-[1]">
+  <div class="section-wrapper">
+    <div class="section-header reveal">
+      <span class="section-number">07 · Contact</span>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+      <div class="reveal">
+        <div class="contact-tagline">
+          Let's Build<br><em class="not-italic bg-gradient-to-r from-cyan to-neon-green bg-clip-text text-transparent">Alpha</em><br>Together.
+        </div>
+        <p class="text-sm text-text/50 leading-7 mb-9 font-light">
+          Open to quant research roles, internships, collaborations, and conversations about financial markets, ML-driven trading, and alpha generation.
+        </p>
+        <div class="flex flex-col gap-3">
+          <a href="mailto:vanshjain1204@gmail.com" class="contact-link">
+            <span class="contact-link-label">Email</span>
+            vanshjain1204@gmail.com
+          </a>
+          <a href="tel:+919619716803" class="contact-link">
+            <span class="contact-link-label">Phone</span>
+            +91 96197 16803
+          </a>
+          <a href="https://www.linkedin.com/in/vansh-n-jain-b9a12028a/" target="_blank" class="contact-link">
+            <span class="contact-link-label">LinkedIn</span>
+            linkedin.com/in/vansh-n-jain-b9a12028a
+          </a>
+          <a href="https://github.com" target="_blank" class="contact-link">
+            <span class="contact-link-label">GitHub</span>
+            github.com/vanshjain
+          </a>
+        </div>
+      </div>
+      
+      <div class="reveal delay-2">
+        <form class="contact-form">
+          <div class="mb-4">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name">
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell me about the role or collaboration..."></textarea>
+          </div>
+          <button type="button" class="form-submit" id="submit-btn" onclick="handleSubmit()">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative z-[1] bg-bg border-t border-cyan/10 px-6 md:px-16 py-7 flex flex-col md:flex-row items-center justify-between gap-3">
+  <div class="font-jet text-[.6rem] text-muted">
+    © 2025 Vansh Jain · Quantitative Researcher · Mumbai, India
+  </div>
+  <div class="flex gap-7">
+    <a href="mailto:vanshjain1204@gmail.com" class="footer-link">Email</a>
+    <a href="https://www.linkedin.com/in/vansh-n-jain-b9a12028a/" target="_blank" class="footer-link">LinkedIn</a>
+    <a href="https://github.com" target="_blank" class="footer-link">GitHub</a>
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

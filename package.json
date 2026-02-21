@@ -1,0 +1,29 @@
+{
+  "name": "vansh-jain-portfolio",
+  "version": "1.0.0",
+  "description": "Quantitative Researcher Portfolio - Vansh Jain",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./styles.css -o ./dist/output.css --watch",
+    "build": "npx tailwindcss -i ./styles.css -o ./dist/output.css --minify",
+    "serve": "npx serve .",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod"
+  },
+  "keywords": [
+    "portfolio",
+    "quantitative-researcher",
+    "quant",
+    "trading",
+    "finance",
+    "machine-learning"
+  ],
+  "author": "Vansh Jain",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32"
+  },
+  "dependencies": {}
+}
